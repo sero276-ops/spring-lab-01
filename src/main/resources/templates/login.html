@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign in — Book catalogue</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<!-- Lab 10, variant 1: a custom login page with an error message and a logout message -->
+<h1>Sign in to the book catalogue</h1>
+
+<!-- /login?error : set by Spring Security after a failed login -->
+<p th:if="${param.error}" class="error" th:text="${errorMessage}">Invalid username or password.</p>
+
+<!-- /login?logout : logoutSuccessUrl in SecurityConfiguration -->
+<p th:if="${param.logout}" class="flash">You have been logged out.</p>
+
+<!-- POST /login is processed by Spring Security, not by a controller.
+     th:action adds the hidden _csrf field: without it the login itself is refused with 403. -->
+<form th:action="@{/login}" method="post" class="login">
+    <label>Username
+        <input type="text" name="username" autocomplete="username" required autofocus>
+    </label>
+    <label>Password
+        <input type="password" name="password" autocomplete="current-password" required>
+    </label>
+    <button type="submit">Sign in</button>
+</form>
+
+<p><a th:href="@{/}">Home</a></p>
+</body>
+</html>

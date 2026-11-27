@@ -2,12 +2,20 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Spring Lab 05</title>
+    <title>Spring Lab 10</title>
     <link rel="stylesheet" href="/css/app.css">
 </head>
 <body>
-<h1>Spring Lab 05 — Book catalogue</h1>
-<p><a href="/books">Open the catalogue</a></p>
-<p><a href="/api/books">Open the JSON API</a></p>
+<h1>Spring Lab 10 — Book catalogue with Spring Security</h1>
+<p>Amirova Anelya, IT1-2410IS · individual variant 1 (custom login page)</p>
+<table>
+    <tr><th>Page</th><th>Who may open it</th></tr>
+    <tr><td><a href="/login">Sign in</a></td><td>everyone</td></tr>
+    <tr><td><a href="/books">Catalogue</a></td><td>USER, ADMIN (adding and deleting: ADMIN only)</td></tr>
+    <tr><td><a href="/api/books">JSON API</a></td><td>USER, ADMIN</td></tr>
+    <tr><td><a href="/admin">Administration</a></td><td>ADMIN</td></tr>
+    <tr><td><a href="/h2-console">H2 console</a></td><td>ADMIN</td></tr>
+    <tr><td><a href="/nowhere">/nowhere</a></td><td>nobody — no rule mentions it, so denyAll()</td></tr>
+</table>
 </body>
 </html>

@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Lab 06: H2 file database ###
+data/
+
+### Lab 10: session cookies from curl experiments must never reach Git ###
+cookies.txt

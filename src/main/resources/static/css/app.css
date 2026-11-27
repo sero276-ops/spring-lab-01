@@ -6,3 +6,12 @@ th { background: #2c3e91; color: #fff; }
 tr:nth-child(even) td { background: #eef1fa; }
 .flash { background: #d8f5d8; border: 1px solid #5cb85c; padding: 10px; width: fit-content; }
 form input, form button { padding: 6px; margin-right: 6px; }
+/* Lab 10 */
+.topbar { display: flex; gap: 16px; align-items: center; background: #fff; border: 1px solid #c5cbe0; padding: 8px 14px; margin-bottom: 24px; }
+.topbar .who { margin-left: auto; color: #555; }
+.inline { display: inline; margin: 0; }
+.error { background: #fbe3e3; border: 1px solid #d9534f; padding: 10px; width: fit-content; }
+.login { display: flex; flex-direction: column; gap: 12px; width: 300px; background: #fff; border: 1px solid #c5cbe0; padding: 20px; }
+.login label { display: flex; flex-direction: column; gap: 4px; }
+.login input, .login button { margin-right: 0; }
+.hint { color: #666; }

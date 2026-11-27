@@ -1,5 +1,6 @@
 package kz.iitu.springlab.catalog;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import java.util.Comparator;
@@ -27,10 +28,15 @@ public class BookService {
         return repository.findById(id);
     }
 
+    // Lab 10, task 3.2: the rule travels with the method. Both BookPageController (/books)
+    // and BookRestController (/api/books) reach these methods; whichever URL rule lets a
+    // request through, a USER is still refused here.
+    @PreAuthorize("hasRole('ADMIN')")
     public Book create(Book book) {
         return repository.save(new Book(null, book.title(), book.author(), book.year()));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     public Optional<Book> update(long id, Book book) {
         if (repository.findById(id).isEmpty()) {
             return Optional.empty();
@@ -38,6 +44,7 @@ public class BookService {
         return Optional.of(repository.save(new Book(id, book.title(), book.author(), book.year())));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     public boolean delete(long id) {
         return repository.deleteById(id);
     }
