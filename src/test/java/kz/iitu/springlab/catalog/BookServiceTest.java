@@ -37,10 +37,10 @@ class BookServiceTest {
         Book dune = new Book(1L, "Dune", "Frank Herbert", 1965, true);
         given(repository.findById(1L)).willReturn(Optional.of(dune));
 
-        Book found = service.byId(1L);
+        BookDto found = service.byId(1L);
 
-        assertThat(found).isSameAs(dune);
-        assertThat(found.getTitle()).isEqualTo("Dune");
+        // lab 13: byId returns the DTO that is cached, never the entity
+        assertThat(found).isEqualTo(new BookDto(1L, "Dune", "Frank Herbert", 1965, true));
     }
 
     // 2. The not-found path

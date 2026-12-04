@@ -101,7 +101,7 @@ class BookApiIntegrationTest {
                 Integer.class);
 
         assertThat(version).startsWith("PostgreSQL 17");
-        assertThat(applied).isEqualTo(6);       // V1 .. V6
+        assertThat(applied).isEqualTo(7);       // V1 .. V7 (lab 13 added the loans)
         assertThat(seededBooks).isEqualTo(3);   // the seed rows of V6
     }
 

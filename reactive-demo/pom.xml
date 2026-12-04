@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Lab 13, task 5: a SEPARATE minimal project. With both web starters in the catalogue,
+         Spring Boot would configure Spring MVC, so WebFlux needs its own application. -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.1.1</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>kz.iitu</groupId>
+    <artifactId>reactive-demo</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>reactive-demo</name>
+    <description>Lab 13: a reactive endpoint on Spring WebFlux and Reactor Netty</description>
+
+    <properties>
+        <!-- the same JDK as the catalogue -->
+        <java.version>25</java.version>
+    </properties>
+
+    <dependencies>
+        <!-- Spring Reactive Web only: WebFlux + Reactor Netty, no Tomcat, no spring-boot-starter-web -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webflux</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

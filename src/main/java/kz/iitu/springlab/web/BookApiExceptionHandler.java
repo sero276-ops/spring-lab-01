@@ -16,7 +16,7 @@ import java.util.TreeMap;
  * (Content-Type: application/problem+json). There is deliberately no catch-all handler:
  * an AccessDeniedException from @PreAuthorize must still reach Spring Security and become 403.
  */
-@RestControllerAdvice(assignableTypes = BookRestController.class)
+@RestControllerAdvice(assignableTypes = {BookRestController.class, LoanRestController.class})
 public class BookApiExceptionHandler {
 
     @ExceptionHandler(BookNotFoundException.class)

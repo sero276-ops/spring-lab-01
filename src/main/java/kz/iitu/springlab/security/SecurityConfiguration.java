@@ -37,6 +37,11 @@ public class SecurityConfiguration {
                 // controller somebody forgot to lock down"; @PreAuthorize on BookService still
                 // refuses a USER (task 3.2, checklist item 9).
                 .requestMatchers("/api/books/**").authenticated()
+                // Lab 13: lending a book (and its e-mail) is for any logged-in reader
+                .requestMatchers("/api/loans/**").hasAnyRole("USER", "ADMIN")
+                // Lab 13: health is public; the caches and metrics are only for the administrator
+                .requestMatchers("/actuator/health").permitAll()
+                .requestMatchers("/actuator/**").hasRole("ADMIN")
                 // administrator area
                 .requestMatchers("/admin/**", "/h2-console/**").hasRole("ADMIN")
                 .anyRequest().denyAll())

@@ -2,6 +2,7 @@ package kz.iitu.springlab.web;
 
 import jakarta.validation.Valid;
 import kz.iitu.springlab.catalog.Book;
+import kz.iitu.springlab.catalog.BookDto;
 import kz.iitu.springlab.catalog.BookRequest;
 import kz.iitu.springlab.catalog.BookService;
 import org.springframework.http.HttpStatus;
@@ -31,45 +32,46 @@ public class BookRestController {
     }
 
     @GetMapping
-    public List<BookResponse> list(@RequestParam(required = false) String author,
+    public List<BookDto> list(@RequestParam(required = false) String author,
                                    @RequestParam(defaultValue = "10") int limit) {
-        return service.findAll(author).stream().limit(limit).map(BookResponse::from).toList();
+        return service.findAll(author).stream().limit(limit).map(BookDto::from).toList();
     }
 
     // мой первый вариант 1
     @GetMapping("/search")
-    public List<BookResponse> search(@RequestParam String title) {
-        return service.searchByTitle(title).stream().map(BookResponse::from).toList();
+    public List<BookDto> search(@RequestParam String title) {
+        return service.searchByTitle(title).stream().map(BookDto::from).toList();
     }
 
     /** The available (not archived) books of one author, sorted by title. */
     @GetMapping("/available")
-    public List<BookResponse> available(@RequestParam String author) {
-        return service.availableBooksBy(author).stream().map(BookResponse::from).toList();
+    public List<BookDto> available(@RequestParam String author) {
+        return service.availableBooksBy(author).stream().map(BookDto::from).toList();
     }
 
+    /** Lab 13: returns exactly the DTO that BookService.byId caches. */
     @GetMapping("/{id}")
-    public BookResponse find(@PathVariable long id) {
-        return BookResponse.from(service.byId(id));
+    public BookDto find(@PathVariable long id) {
+        return service.byId(id);
     }
 
     @PostMapping
-    public ResponseEntity<BookResponse> create(@Valid @RequestBody BookRequest request) {
+    public ResponseEntity<BookDto> create(@Valid @RequestBody BookRequest request) {
         Book saved = service.create(request);
         return ResponseEntity
                 .created(URI.create("/api/books/" + saved.getId()))
-                .body(BookResponse.from(saved));
+                .body(BookDto.from(saved));
     }
 
     @PutMapping("/{id}")
-    public BookResponse replace(@PathVariable long id, @Valid @RequestBody BookRequest request) {
-        return BookResponse.from(service.update(id, request));
+    public BookDto replace(@PathVariable long id, @Valid @RequestBody BookRequest request) {
+        return BookDto.from(service.update(id, request));
     }
 
     /** Variant 1: 200 with the archived book, or 409 if it was archived already. */
     @PostMapping("/{id}/archive")
-    public BookResponse archive(@PathVariable long id) {
-        return BookResponse.from(service.archive(id));
+    public BookDto archive(@PathVariable long id) {
+        return BookDto.from(service.archive(id));
     }
 
     @DeleteMapping("/{id}")

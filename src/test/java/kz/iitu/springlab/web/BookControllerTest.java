@@ -1,6 +1,6 @@
 package kz.iitu.springlab.web;
 
-import kz.iitu.springlab.catalog.Book;
+import kz.iitu.springlab.catalog.BookDto;
 import kz.iitu.springlab.catalog.BookNotFoundException;
 import kz.iitu.springlab.catalog.BookService;
 import kz.iitu.springlab.security.SecurityConfiguration;
@@ -41,7 +41,7 @@ class BookControllerTest {
     @Test
     @WithMockUser(roles = "USER")
     void existingBookIsReturnedWithTheFieldsOfTheContract() throws Exception {
-        given(service.byId(1L)).willReturn(new Book(1L, "Dune", "Frank Herbert", 1965, true));
+        given(service.byId(1L)).willReturn(new BookDto(1L, "Dune", "Frank Herbert", 1965, true));
 
         mockMvc.perform(get("/api/books/1"))
                 .andExpect(status().isOk())
