@@ -14,13 +14,18 @@
 <p th:if="${message}" class="flash" th:text="${message}"></p>
 
 <table>
-    <tr><th>#</th><th>Title</th><th>Author</th><th>Year</th><th sec:authorize="hasRole('ADMIN')"></th></tr>
+    <tr><th>#</th><th>Title</th><th>Author</th><th>Year</th><th>Status</th><th sec:authorize="hasRole('ADMIN')"></th></tr>
     <tr th:each="book : ${books}">
         <td th:text="${book.id}">1</td>
         <td th:text="${book.title}">Title</td>
         <td th:text="${book.author}">Author</td>
         <td th:text="${book.year}">2020</td>
+        <td th:text="${book.available} ? 'Available' : 'Archived'">Available</td>
         <td sec:authorize="hasRole('ADMIN')">
+            <!-- Lab 12, variant 1: archiving an already archived book is refused by BookService -->
+            <form th:action="@{/books/{id}/archive(id=${book.id})}" method="post" class="inline">
+                <button type="submit">Archive</button>
+            </form>
             <form th:action="@{/books/{id}/delete(id=${book.id})}" method="post" class="inline">
                 <button type="submit">Delete</button>
             </form>

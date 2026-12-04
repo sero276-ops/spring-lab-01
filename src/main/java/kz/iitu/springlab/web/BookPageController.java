@@ -1,6 +1,9 @@
 package kz.iitu.springlab.web;
 
 import kz.iitu.springlab.catalog.Book;
+import kz.iitu.springlab.catalog.BookAlreadyArchivedException;
+import kz.iitu.springlab.catalog.BookNotFoundException;
+import kz.iitu.springlab.catalog.BookRequest;
 import kz.iitu.springlab.catalog.BookService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -34,18 +37,33 @@ public class BookPageController {
                          @RequestParam String author,
                          @RequestParam int year,
                          RedirectAttributes redirect) {
-        Book saved = service.create(new Book(null, title, author, year));
+        Book saved = service.create(new BookRequest(title, author, year));
         redirect.addFlashAttribute("message",
-                "Book «" + saved.title() + "» has been added");
+                "Book «" + saved.getTitle() + "» has been added");
         return "redirect:/books";
     }
 
     // Lab 10: deleting is a POST (it changes state), so it carries the CSRF token
     @PostMapping("/{id}/delete")
     public String delete(@PathVariable long id, RedirectAttributes redirect) {
-        boolean removed = service.delete(id);
-        redirect.addFlashAttribute("message",
-                removed ? "Book no. " + id + " has been deleted" : "Book no. " + id + " was not found");
+        try {
+            service.delete(id);
+            redirect.addFlashAttribute("message", "Book no. " + id + " has been deleted");
+        } catch (BookNotFoundException ex) {
+            redirect.addFlashAttribute("message", ex.getMessage());
+        }
+        return "redirect:/books";
+    }
+
+    // Lab 12, variant 1: archiving from the page; a second archive shows the service's refusal
+    @PostMapping("/{id}/archive")
+    public String archive(@PathVariable long id, RedirectAttributes redirect) {
+        try {
+            service.archive(id);
+            redirect.addFlashAttribute("message", "Book no. " + id + " has been archived");
+        } catch (BookNotFoundException | BookAlreadyArchivedException ex) {
+            redirect.addFlashAttribute("message", ex.getMessage());
+        }
         return "redirect:/books";
     }
 }

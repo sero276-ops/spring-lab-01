@@ -1,41 +1,18 @@
 package kz.iitu.springlab.catalog;
 
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicLong;
 
-@Repository
-public class BookRepository {
+/** Lab 12: Spring Data JPA repository; the derived queries are tested in BookRepositoryTest. */
+public interface BookRepository extends JpaRepository<Book, Long> {
 
-    private final Map<Long, Book> storage = new ConcurrentHashMap<>();
-    private final AtomicLong sequence = new AtomicLong();
+    /** Case-insensitive search by part of the author's name (catalogue filter). */
+    List<Book> findByAuthorContainingIgnoreCaseOrderByIdAsc(String author);
 
-    public BookRepository() {
-        save(new Book(null, "Effective Java", "Joshua Bloch", 2018));
-        save(new Book(null, "Clean Code", "Robert Martin", 2008));
-        save(new Book(null, "Spring in Action", "Craig Walls", 2022));
-    }
+    /** Case-insensitive search by part of the title (variant 1 of lab 5). */
+    List<Book> findByTitleContainingIgnoreCaseOrderByIdAsc(String fragment);
 
-    public List<Book> findAll() {
-        return List.copyOf(storage.values());
-    }
-
-    public Optional<Book> findById(long id) {
-        return Optional.ofNullable(storage.get(id));
-    }
-
-    public Book save(Book book) {
-        long id = book.id() != null ? book.id() : sequence.incrementAndGet();
-        Book stored = new Book(id, book.title(), book.author(), book.year());
-        storage.put(id, stored);
-        return stored;
-    }
-
-    public boolean deleteById(long id) {
-        return storage.remove(id) != null;
-    }
+    /** The available (not archived) books of one author, sorted by title. */
+    List<Book> findByAuthorIgnoreCaseAndAvailableTrueOrderByTitleAsc(String author);
 }
